@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>/*TITLE*/</title>
+<meta name="description" content="/*DESC*/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#FBF5ED,#162329);--ink:light-dark(#264653,#F3ECE2);--soft:light-dark(#5b6f76,#b9c4c6);
+--card:light-dark(#ffffff,#1f3138);--sand:light-dark(#EFE3D1,#2a3d44);--line:light-dark(#E6D3B9,#355058);
+--teal:light-dark(#2A9D8F,#3fb5a6);--tealInk:light-dark(#ffffff,#0f2226);--coral:light-dark(#E76F51,#f08a6f);
+--gold:light-dark(#E9C46A,#e3bd5e);--goldSoft:light-dark(#F8EBC7,#3a3a2a);--tealSoft:light-dark(#D7EEEA,#1d3f3d);--coralSoft:light-dark(#FBE1D8,#40302b);
+--fs:18px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs)/1.7 Rubik,"Arial Hebrew",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0 0 .4em;font-weight:700}
+h1{font-size:clamp(30px,5vw,46px)}h2{font-size:clamp(24px,3.4vw,32px)}h3{font-size:1.15em}
+p{margin:0 0 .8em}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding-inline:max(16px,4vw)}
+header.top{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding-block:10px}
+header.top b{font-size:18px;margin-inline-end:auto}
+nav.main{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.main a{flex:none;text-decoration:none;padding:8px 12px;border-radius:10px;font-size:16px;min-height:44px;display:flex;align-items:center}
+nav.main a[aria-current]{background:var(--teal);color:var(--tealInk)}
+.fsz{display:flex;gap:4px}.fsz button{background:transparent;border:1.5px solid currentColor;border-radius:8px;width:44px;height:40px;color:var(--bg);font-size:15px}
+main{padding-block:28px 80px}
+.band{background:var(--sand);padding-block:28px;margin-block:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:14px;border:0;background:var(--teal);color:var(--tealInk);font-weight:500;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.coral{background:var(--coral);color:#fff}
+.btn[disabled]{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.muted{color:var(--soft)}
+.small{font-size:.85em}
+.src{font-size:14px;color:var(--soft);margin-top:6px}
+.card{background:var(--card);border-radius:18px;padding:20px;border:1.5px solid var(--line)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.pill{display:inline-block;padding:2px 12px;border-radius:999px;background:var(--tealSoft);font-size:15px}
+.pill.gold{background:var(--goldSoft)}.pill.coral{background:var(--coralSoft)}
+/* plan path */
+.hero{display:grid;gap:22px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.next{background:var(--teal);color:var(--tealInk);border-radius:22px;padding:24px}
+.next h2{font-size:clamp(24px,3.5vw,34px)}
+.next .btn{background:var(--bg);color:var(--ink)}
+.weeks{display:grid;gap:10px}
+.week{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;gap:10px}
+.week span{font-weight:500;font-size:15px}
+.dots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.dot{border-radius:14px;min-height:64px;padding:8px;background:var(--card);border:2px solid var(--line);text-decoration:none;font-size:14px;line-height:1.3;display:flex;flex-direction:column;justify-content:space-between}
+.dot b{font-size:18px}
+.dot.done{background:var(--tealSoft);border-color:var(--teal)}
+.dot.now{border-color:var(--coral);border-width:3px;background:var(--coralSoft)}
+.routine{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;counter-reset:r}
+.routine div{background:var(--card);border-radius:14px;padding:14px;border:1.5px solid var(--line)}
+.routine b{display:block}
+/* session */
+.steps-list{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.steps-list li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px}
+.steps-list .n{width:44px;height:44px;border-radius:50%;background:var(--gold);color:#264653;display:grid;place-items:center;font-weight:700}
+/* lesson stepper */
+.goal{background:var(--goldSoft);border-radius:16px;padding:14px 18px;margin-bottom:18px}
+.stepper{background:var(--card);border-radius:22px;border:2px solid var(--line);padding:clamp(18px,4vw,34px);min-height:260px}
+.stepper h3{font-size:clamp(22px,3vw,28px)}
+.stepper .text{font-size:1.08em;max-width:62ch}
+.ex{margin-top:14px;background:var(--tealSoft);border-radius:14px;padding:12px 16px}
+.ex b{display:block;font-size:15px}
+.prog{display:flex;gap:6px;margin:14px 0}
+.prog i{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.prog i.on{background:var(--teal)}
+/* visuals */
+.vis{margin-block:18px}
+.vis h3{margin-bottom:12px}
+.stages{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.stages>div{border-radius:16px;padding:14px;background:var(--card);border:1.5px solid var(--line);border-top:8px solid var(--c,var(--teal))}
+.stages .age{font-size:15px;color:var(--soft)}
+.stages ul,.cards ul{margin:6px 0 0;padding-inline-start:18px;font-size:.92em}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.flow>div{flex:1 1 150px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px}
+.flow>i{align-self:center;font-style:normal;font-size:24px;color:var(--coral)}
+.pyr{display:grid;gap:6px;justify-items:center}
+.pyr>div{border-radius:12px;padding:10px 14px;text-align:center;color:#264653}
+.g2{display:grid;grid-template-columns:minmax(70px,.6fr) minmax(0,1fr) minmax(0,1fr);gap:6px}
+.g2>div{padding:12px;border-radius:12px;background:var(--card);border:1.5px solid var(--line)}
+.g2>.h{background:transparent;border:0;font-weight:700;align-self:end}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:14px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{background:var(--tealSoft)}
+.cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.cards>div{border-radius:16px;padding:14px;background:var(--card);border:1.5px solid var(--line);border-inline-start:8px solid var(--c,var(--teal))}
+.terms{display:grid;gap:8px}
+.terms div{background:var(--card);border-radius:12px;padding:10px 14px;border:1.5px solid var(--line)}
+/* quiz */
+.q{font-size:1.1em;font-weight:500;margin-bottom:14px}
+.opts{display:grid;gap:10px}
+.opt{text-align:start;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 16px;min-height:52px;display:flex;gap:12px;align-items:center}
+.opt .l{flex:none;width:32px;height:32px;border-radius:50%;background:var(--sand);display:grid;place-items:center;font-weight:700;font-size:15px}
+.opt.sel{border-color:var(--ink)}
+.opt.right{border-color:var(--teal);background:var(--tealSoft)}
+.opt.wrong{border-color:var(--coral);background:var(--coralSoft)}
+.fb{margin-top:16px;border-radius:14px;padding:14px 16px}
+.fb.ok{background:var(--tealSoft)}.fb.no{background:var(--coralSoft)}
+.bar{height:16px;border-radius:8px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}
+/* flashcard */
+.fc{background:var(--card);border:2px solid var(--line);border-radius:24px;min-height:240px;padding:28px;display:grid;place-items:center;text-align:center;font-size:1.2em}
+.fc.back{background:var(--goldSoft)}
+details{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:500;min-height:32px}
+ul.clean{margin:0;padding-inline-start:20px}
+.unitHead{border-radius:22px;padding:24px;color:#264653;margin-bottom:20px}
+.topicBtn{display:flex;justify-content:space-between;gap:10px;align-items:center;text-decoration:none;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px;min-height:64px}
+.topicBtn.done{border-color:var(--teal);background:var(--tealSoft)}
+.sel{font:inherit;font-size:16px;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:48px}
+@media (prefers-reduced-motion:no-preference){.opt,.btn,.dot{transition:background .15s,border-color .15s}}
+@media print{header.top{display:none}}
+textarea{width:100%;font:inherit;font-size:16px;line-height:1.7;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.parts{list-style:hebrew;padding-inline-start:28px;margin:0 0 14px}
+.src a{text-underline-offset:3px}
+/* מסלול פשוט */
+.wrap{max-width:760px}
+header.top{position:static;background:transparent;color:var(--soft)}
+header.top .wrap{padding-block:14px 0;min-height:44px}
+header.top b{font-weight:500;font-size:16px}
+header.top a{font-size:16px;min-height:44px;display:flex;align-items:center;text-underline-offset:4px}
+main{padding-block:12px 40px}
+h1{font-size:clamp(26px,4.6vw,38px)}h2{font-size:1.2em;margin-top:22px}
+.home{display:grid;gap:30px;text-align:center;padding-top:2vh}
+.date{display:grid;gap:2px}.date strong{font-size:clamp(64px,16vw,104px);line-height:1;color:var(--coral)}
+.now{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:28px 20px}
+.now p{margin:12px 0 0}
+.btn.big{min-height:60px;font-size:1.12em;padding-inline:32px;font-weight:700;background:light-dark(#1F7A70,#3fb5a6)}
+.btn.soft{background:var(--goldSoft);color:var(--ink);min-height:60px}
+.quietLink{justify-self:center;color:var(--soft);min-height:44px;display:flex;align-items:center;text-underline-offset:4px}
+.play{display:flex;flex-direction:column;min-height:calc(100dvh - 120px)}
+.where{color:var(--soft);font-size:16px}
+.prog{margin:8px 0 26px}.prog i{overflow:hidden}.prog u{display:block;height:100%;background:var(--teal)}
+#scr{flex:1}#scr .text{font-size:1.12em;line-height:1.8;max-width:60ch}
+#scr h1.q{font-size:clamp(21px,3.4vw,27px);line-height:1.4;margin-bottom:20px}
+.opt.off{opacity:.55}.fb{scroll-margin-bottom:120px}
+.dock{position:sticky;bottom:0;display:flex;gap:10px;background:var(--bg);padding-block:12px max(12px,env(safe-area-inset-bottom));margin-top:20px;border-top:1.5px solid var(--line)}
+.dock .btn.big,.dock .btn.soft{flex:1}.dock .ghost{min-height:60px;padding-inline:16px;border-color:transparent;color:var(--soft)}
+details.quiet{background:transparent;border:0;padding:8px 0;margin:10px 0 0}details.quiet summary{color:var(--soft);font-weight:400;font-size:16px;min-height:36px}
+.list{display:grid}.list a{padding:12px 4px;min-height:48px;text-decoration:none;border-bottom:1px solid var(--line)}
+.list a:last-child{border-bottom:0}
+.wrap{max-width:1040px}.wide{display:grid;gap:18px}#app>*:not(.wide){max-width:740px;margin-inline:auto}#app>details,#app>h1{width:100%}
+.lead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:stretch}
+.date{background:var(--coralSoft);border-radius:24px;padding:18px 26px;align-content:center;text-align:center;font-size:16px}.date strong{font-size:clamp(46px,8vw,76px);color:light-dark(#5A2A0C,#F4A261)}
+.now{display:grid;gap:12px;justify-items:start;padding:22px 24px}.now h1{margin:0;font-size:clamp(22px,3.4vw,32px)}.now .bar{width:100%;height:10px}
+.wide>h2{margin:14px 0 -4px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.tiles.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile{background:var(--card);border:2px solid var(--line);border-radius:22px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
+.tile svg{display:block;width:100%;aspect-ratio:200/130}.tiles.two svg{aspect-ratio:200/64}
+.tx{padding:12px 14px 14px;display:grid;gap:8px;flex:1;align-content:space-between}.tx b{line-height:1.3}
+.dts{display:flex;gap:6px}.dts i{width:12px;height:12px;border-radius:50%;border:2px solid var(--teal)}.dts i.on{background:var(--teal)}
+.tile.cur,.cube.cur{border-color:var(--coral);border-width:3px}
+.cover{background:var(--card);border-radius:24px;overflow:hidden;border:2px solid var(--line);display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);align-items:center}.cover svg{display:block;width:100%;height:100%;aspect-ratio:200/130}.cover h1{margin:0;padding:16px 22px;font-size:clamp(22px,3.6vw,34px)}
+.cubes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cube{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px;text-decoration:none;display:flex;flex-direction:column;gap:8px}.cube b{line-height:1.35;font-weight:500}.cube .small{margin-top:auto}
+.ic{background:#FBF5ED;border-radius:16px;padding:10px;display:grid;place-items:center}.ic svg{width:72px;height:72px}
+.cube.done{border-color:var(--teal);background:var(--tealSoft)}
+@media(hover:hover){.tile:hover,.cube:hover{border-color:var(--teal)}}
+@media(max-width:700px){.tiles,.cubes{grid-template-columns:repeat(2,minmax(0,1fr))}.date{padding:14px 16px}}
+@media(max-width:460px){.lead{grid-template-columns:minmax(0,1fr)}.date{grid-template-columns:auto auto auto;align-items:center;justify-content:center;gap:12px;padding:8px}.date strong{font-size:40px}.cover{grid-template-columns:minmax(0,1fr)}.cover svg{aspect-ratio:200/124}.now .btn{width:100%}}
+/* שש יחידות */
+.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cubes.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.withIc{display:flex;gap:14px;align-items:center}.withIc .ic{flex:none;padding:8px}.withIc .ic svg{width:56px;height:56px;display:block}
+.date strong.nm{font-size:clamp(28px,5vw,44px);line-height:1.1}.fig{margin:14px 0;background:#FBF5ED;border-radius:18px;padding:10px;border:2px solid var(--line)}.fig svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+@media(min-width:701px){.tiles.many{grid-template-columns:repeat(4,minmax(0,1fr))}}.cubes.three{grid-template-columns:repeat(3,minmax(0,1fr))}.fcW{font-size:1.35em;line-height:1.3}.fcEx{margin:14px 0 0;font-size:.85em;color:var(--soft)}[hidden]{display:none!important}
+.res{display:grid;gap:12px}#scr details:not(.quiet){margin-top:10px}
+@media(max-width:900px){.cubes.five{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.tiles,.cubes.five,.cubes.three{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles.prep{grid-template-columns:minmax(0,1fr)}.prep .tile{flex-direction:row;align-items:center}.tiles.prep svg{width:120px;flex:none;aspect-ratio:200/130}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap" id="top"></div></header>
+<main class="wrap" id="app"><p>טוען…</p></main>
+<script>
+const DATA = /*DATA*/null;
+</script>
+<script>
+{
+const U = DATA.units, PLAN = DATA.plan;
+const COL = ['#8FBFB5','#E9C46A','#F4A261','#E6D3B9'];
+const LET = ['א','ב','ג','ד','ה'];
+const app = document.getElementById('app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])).replace(/\d+(?:\.\d+)?\s*[–\-־]\s*\d+(?:\.\d+)?/g, m => '\u2066' + m + '\u2069');
+let S = {done:{}, topics:{}, known:{}, wrong:{}, ans:{}, fs:18};
+try { Object.assign(S, JSON.parse(localStorage.getItem(DATA.site.key) || '{}')); } catch(e) {}
+const save = () => { try { localStorage.setItem(DATA.site.key, JSON.stringify(S)); } catch(e) {} };
+const setFs = () => document.documentElement.style.setProperty('--fs', S.fs + 'px');
+setFs();
+
+// indexes
+const TOP = {}, Q = [], CARDS = [];
+U.forEach((u, ui) => {
+  u.color = COL[ui % COL.length];
+  u.topics.forEach((t, ti) => { t.unit = u; t.n = ti + 1; TOP[t.id] = t;
+    (t.check || []).forEach((q, qi) => { q.id = t.id + 'c' + qi; q.unit = u.id; q.topic = q.topic || t.id; q.isCheck = true; }); });
+  u.quiz.forEach((q, qi) => { q.id = u.id + 'q' + qi; q.unit = u.id; Q.push(q); });
+  u.flashcards.forEach((f, fi) => { f.id = u.id + 'f' + fi; f.unit = u.id; CARDS.push(f); });
+});
+const UN = Object.fromEntries(U.map(u => [u.id, u]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let pending = null;
+const go = (h, opts) => { pending = opts || null; if (location.hash === '#' + h) route(); else location.hash = h; };
+
+// ---------- visuals
+function visual(v) {
+  if (!v) return '';
+  let h = '';
+  if (v.type === 'stages') h = `<div class="stages">${v.items.map((s, i) => `<div style="--c:${COL[i % COL.length]}"><b>${esc(s.name)}</b>${s.age ? `<div class="age">${esc(s.age)}</div>` : ''}<ul>${(s.points || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>`).join('')}</div>`;
+  else if (v.type === 'flow') h = `<div class="flow">${v.steps.map((s, i) => `${i ? '<i aria-hidden="true">←</i>' : ''}<div><b>${esc(s.label)}</b><div class="small">${esc(s.text)}</div></div>`).join('')}</div>`;
+  else if (v.type === 'pyramid') { const n = v.levels.length; h = `<div class="pyr">${v.levels.map((l, i) => `<div style="width:${40 + 60 * (i + 1) / n}%;background:${COL[(n - 1 - i) % COL.length]}"><b>${esc(l.name)}</b>${l.text ? `<div class="small">${esc(l.text)}</div>` : ''}</div>`).join('')}</div>`; }
+  else if (v.type === 'grid2x2') h = `<div class="g2"><div class="h"></div>${v.colLabels.map(c => `<div class="h">${esc(c)}</div>`).join('')}${v.rowLabels.map((r, i) => `<div class="h">${esc(r)}</div>${v.cells[i].map(c => `<div>${esc(c)}</div>`).join('')}`).join('')}</div>`;
+  else if (v.type === 'compare') h = `<div class="scroll"><table><thead><tr><th></th>${v.columns.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${v.rows.map(r => `<tr><th>${esc(r.label)}</th>${r.cells.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  else if (v.type === 'cards') h = `<div class="cards">${v.items.map((s, i) => `<div style="--c:${COL[i % COL.length]}"><b>${esc(s.name)}</b><div class="small">${esc(s.text)}</div></div>`).join('')}</div>`;
+  else if (v.type === 'fig') h = `<div class="fig">${FIG[v.fig]}</div>${v.note ? `<p class="small">${esc(v.note)}</p>` : ''}`;
+  return `<section class="vis"><h3>${esc(v.title)}</h3>${h}</section>`;
+}
+
+/*ART*/
+// ---------- מסלול אחד: מסך אחד בכל פעם, כפתור ראשי אחד
+const QALL = {}; Q.forEach(q => QALL[q.id] = q); Object.values(TOP).forEach(t => t.check.forEach(q => QALL[q.id] = q));
+const CALL = Object.fromEntries(CARDS.map(c => [c.id, c]));
+// מילים ומושגים: המילים הגבוהות מ-words.json, והמושגים מהגדרות החומר עצמו
+const GLOSS = {};
+U.forEach(u => { const w = DATA.words[u.id].map((x, i) => ({id: `${u.id}w${i}`, front: x.w, back: x.def, ex: x.ex})), seen = new Set(w.map(x => x.front)), t = [];
+  u.topics.forEach(tp => (tp.terms || []).forEach((x, i) => { if (!seen.has(x.term)) { seen.add(x.term); t.push({id: `${tp.id}g${i}`, front: x.term, back: x.def}); } }));
+  GLOSS[u.id] = {w, t}; [...w, ...t].forEach(c => CALL[c.id] = c); });
+const knownN = a => a.filter(c => S.known[c.id]).length;
+S.run = S.run || {}; S.ans = S.ans || {};
+const top_ = document.getElementById('top');
+const bar = (mode, to) => { top_.innerHTML = mode === 'home' ? `<b>${esc(DATA.site.title)}</b>` : `<b></b><a href="#${to || 'home'}">${mode === 'play' ? 'יציאה (המקום נשמר)' : to && to !== 'home' ? 'חזרה לנושא' : 'חזרה לדף הבית'}</a>`; };
+// תאריך מבחן: ב-plan.json, site.exam = "2027-06-20". בלי תאריך מוצג שם הקורס
+const EXAM_DAY = DATA.site.exam ? new Date(...DATA.site.exam.split('-').map((x, i) => i === 1 ? x - 1 : +x)) : null;
+const daysLeft = () => { const n = new Date(); return Math.round((EXAM_DAY - new Date(n.getFullYear(), n.getMonth(), n.getDate())) / 864e5); };
+const dateBox = () => { if (!EXAM_DAY) return `<span>קורס</span><strong class="nm">${esc(DATA.site.course)}</strong><span>${U.length} נושאים</span>`;
+  const d = daysLeft(), day = 'יום ' + ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'][EXAM_DAY.getDay()];
+  return `<span>המבחן ב${esc(DATA.site.course)}</span><strong>${EXAM_DAY.getDate()}.${EXAM_DAY.getMonth() + 1}</strong><span>${d > 1 ? `${day}<br>עוד ${d} ימים` : d === 1 ? 'מחר' : d === 0 ? 'היום' : day}</span>`; };
+const nextSession = () => PLAN.find(s => !S.done[s.id]);
+const more = (label, html) => `<details class="quiet"><summary>${label}</summary>${html}</details>`;
+const srcBox = s => s ? more('מאיפה זה בחומר', `<div class="src">${esc(s)}</div>`) : '';
+const wrongs = () => Q.filter(q => S.wrong[q.id]);
+const learned = u => u.topics.filter(t => S.topics[t.id]).length;
+const dots = u => `<span class="dts" role="img" aria-label="${learned(u)} מתוך ${u.topics.length} חלקים נלמדו">${u.topics.map(t => `<i class="${S.topics[t.id] ? 'on' : ''}"></i>`).join('')}</span>`;
+const NAME = DATA.site.names;
+
+function home() {
+  bar('home');
+  const nx = nextSession(), n = PLAN.filter(s => S.done[s.id]).length, mid = nx && S.run[nx.id] && S.run[nx.id].i > 0, w = wrongs().length;
+  const cur = nx && nx.topics.length ? TOP[nx.topics[0]].unit : null;
+  app.innerHTML = `<div class="wide"><section class="lead"><div class="date">${dateBox()}</div>
+  <div class="now">${nx ? `<span class="small">פגישה ${nx.n} מתוך ${PLAN.length}</span><h1>${esc(nx.title)}</h1><a class="btn big" href="#${nx.id}">${mid ? 'להמשיך מאיפה שעצרת' : 'להתחיל'}</a>` : `<h1>סיימת את כל הפגישות</h1><a class="btn big" href="#p-mix">לחזור על שאלות</a>`}
+  <div class="bar" role="img" aria-label="${n} מתוך ${PLAN.length} פגישות הסתיימו"><i style="width:${100 * n / PLAN.length}%"></i></div></div></section>
+  <h2>או לבחור נושא</h2>
+  <div class="tiles ${U.length > 6 ? 'many' : ''}">${U.map(u => `<a class="tile ${u === cur ? 'cur' : ''}" href="#${u.id}">${pic(u.id)}<span class="tx"><b>${esc(NAME[u.id])}</b>${dots(u)}</span></a>`).join('')}</div>
+  <h2>לקראת המבחן</h2>
+  <div class="tiles prep"><a class="tile" href="#exam">${pic('exam')}<span class="tx"><b>מבחן דמה</b><span class="small muted">${S.run.exam && S.run.exam.i ? 'להמשיך מאיפה שעצרת' : '25 שאלות מכל החומר'}</span></span></a><a class="tile" href="#${w ? 'p-wrong' : 'p-mix'}">${pic('again')}<span class="tx"><b>${w ? 'שאלות לחזור עליהן' : 'שאלות מעורבות'}</b><span class="small muted">${w ? (w === 1 ? 'שאלה אחת שעוד לא הצליחה' : `${w} שאלות שעוד לא הצליחו`) : '16 שאלות מכל הנושאים'}</span></span></a><a class="tile" href="#summary">${pic('sums')}<span class="tx"><b>דפי סיכום</b><span class="small muted">כל היחידות, עם התרשימים</span></span></a></div>
+  <a class="quietLink" href="#all">תוכנית, הגדרות ומידע</a></div>`;
+}
+function unitPage(u) {
+  bar();
+  const nt = u.topics.find(t => !S.topics[t.id]);
+  const box = (h, k, name, sub, cls = '') => `<a class="cube ${cls}" href="#${h}"><span class="ic">${ico(k)}</span><b>${name}</b><span class="small muted">${sub}</span></a>`;
+  app.innerHTML = `<div class="wide"><div class="cover">${pic(u.id)}<h1>${esc(u.title)}</h1></div>
+  <h2>לומדים</h2><div class="cubes ${u.topics.length === 5 ? 'five' : ''}">${u.topics.map(t => box(t.id, t.id, esc(t.title), S.topics[t.id] ? 'למדת. אפשר לחזור' : S.run[t.id] && S.run[t.id].i ? 'להמשיך' : t === nt ? 'מתחילים כאן' : `${t.steps.length} צעדים`, S.topics[t.id] ? 'done' : t === nt ? 'cur' : '')).join('')}</div>
+  <h2>מושגים חשובים</h2><div class="cubes three">${[['w', 'words', 'מילים גבוהות'], ['t', 'terms', 'מושגי הנושא']].map(([k, ic, name]) => { const a = GLOSS[u.id][k], n = knownN(a); return box(`${k}-${u.id}`, ic, name, S.run[`${k}-${u.id}`] && S.run[`${k}-${u.id}`].i ? 'להמשיך' : n ? `ידעת ${n} מתוך ${a.length}` : `${a.length} כרטיסיות`, n === a.length ? 'done' : ''); }).join('')}${box('g-' + u.id, 'list', 'כל המילים ברשימה', 'לחיפוש מהיר')}</div>
+  <h2>מתרגלים</h2><div class="cubes">${box('c-' + u.id, 'cards', 'כרטיסיות', `${u.flashcards.length} שאלות לזכירה`)}${box('p-' + u.id, 'quiz', 'שאלות אמריקאיות', `${u.quiz.length} שאלות עם הסבר`)}${box('o-' + u.id, 'open', 'שאלות פתוחות', `${u.open.length} שאלות לכתיבה`)}${box('sum-' + u.id, 'sum', 'דף סיכום', 'הכול בעמוד אחד')}</div></div>`;
+}
+
+// ---- סוגי מסכים
+const opts = (q, cls, dis) => `<h1 class="q">${esc(q.q)}</h1><div class="opts">${q.options.map((o, j) => `<button class="opt ${cls(j)}" data-j="${j}" ${dis ? 'disabled' : ''}><span class="l">${LET[j]}</span><span>${esc(o)}</span></button>`).join('')}</div>`;
+const mark = (id, ok) => { if (ok) delete S.wrong[id]; else S.wrong[id] = (S.wrong[id] || 0) + 1; };
+const P = {
+  text: (ph, sub, html, label) => ({ph, sub, render: (el, c) => { el.innerHTML = html; c.main(label || 'המשך', c.next); }}),
+  card: (ph, id, sub) => ({ph, sub: sub || 'כרטיסיות', render: (el, c) => {
+    const k = CALL[id]; let back = false;
+    const draw = () => { el.innerHTML = `<p class="muted">${back ? 'ידעת?' : sub ? 'להסביר בקול, ואז להפוך.' : 'לענות בקול, ואז להפוך.'}</p><div class="fc ${back ? 'back' : ''}" aria-live="polite">${back ? `<div>${sub ? `<b>${esc(k.front)}</b><br>` : ""}${esc(k.back)}${k.ex ? `<p class="fcEx"><b>דוגמה:</b> ${esc(k.ex)}</p>` : ""}</div>` : sub ? `<b class="fcW">${esc(k.front)}</b>` : esc(k.front)}</div>`;
+      if (!back) c.main('להפוך', () => { back = true; draw(); });
+      else c.two('ידעתי', () => { S.known[id] = true; c.next(); }, 'עוד לא', () => { delete S.known[id]; c.next(); }); };
+    draw(); }}),
+  quiz: (ph, sub, id) => ({ph, sub, render: (el, c) => {
+    const q = QALL[id]; let ch = null;
+    const draw = () => { el.innerHTML = opts(q, j => ch === null ? '' : j === q.answer ? 'right' : j === ch ? 'wrong' : 'off', ch !== null) + (ch === null ? '' : `<div class="fb ${ch === q.answer ? 'ok' : 'no'}" role="status"><b>${ch === q.answer ? 'נכון.' : `התשובה היא ${LET[q.answer]}.`}</b> ${esc(q.why)}</div>${srcBox(q.src)}`);
+      el.querySelectorAll('.opt').forEach(b => b.onclick = () => { ch = +b.dataset.j; mark(id, ch === q.answer); save(); draw(); });
+      ch === null ? c.main('לבחור תשובה', null) : c.main('המשך', c.next); if (ch !== null) el.querySelector('.fb').scrollIntoView({block: 'nearest'}); };
+    draw(); }}),
+  open: (ph, uid, i) => ({ph, sub: 'שאלה פתוחה', render: (el, c) => {
+    const o = UN[uid].open[i], id = `o${uid}${i}`; let show = false;
+    const draw = () => { el.innerHTML = `<h1 class="q">${esc(o.q)}</h1><label class="small muted" for="ta">לכתוב כאן, או לענות בקול</label><textarea id="ta" rows="${show ? 5 : 9}">${esc(S.ans[id] || '')}</textarea>${show ? `<h2>מה צריך להופיע</h2><ul class="clean">${o.answer.map(a => `<li>${esc(a)}</li>`).join('')}</ul>${srcBox(o.src)}` : ''}`;
+      el.querySelector('#ta').oninput = e => { S.ans[id] = e.target.value; save(); };
+      show ? c.main('המשך', c.next) : c.main('לבדוק את התשובה', () => { show = true; draw(); }); };
+    draw(); }}),
+  // מבחן דמה: בלי הסבר באמצע, אפשר לחזור ולשנות עד ההגשה
+  exq: (r, id, num, tot) => ({ph: 'מבחן דמה', sub: `שאלה ${num} מתוך ${tot}`, render: (el, c) => {
+    const q = QALL[id];
+    const draw = () => { const ch = r.a[id]; el.innerHTML = opts(q, j => j === ch ? 'sel' : '');
+      el.querySelectorAll('.opt').forEach(b => { b.setAttribute('aria-pressed', +b.dataset.j === ch); b.onclick = () => { r.a[id] = +b.dataset.j; save(); draw(); }; });
+      c.main(ch === undefined ? 'לבחור תשובה' : num === tot ? 'להגיש' : 'לשאלה הבאה', ch === undefined ? null : c.next); };
+    draw(); }}),
+  result: (r, ids) => ({ph: 'תוצאות', sub: '', lock: true, render: (el, c) => {
+    const ok = id => r.a[id] === QALL[id].answer, bad = ids.filter(id => !ok(id));
+    if (!r.sc) { ids.forEach(id => mark(id, ok(id))); r.sc = 1; save(); }
+    el.innerHTML = `<h1>${ids.length - bad.length} מתוך ${ids.length}</h1><h2>לפי נושאים</h2><div class="res">${U.map(u => { const a = ids.filter(id => QALL[id].unit === u.id), g = a.filter(ok).length, pc = 100 * g / a.length; return `<div><div class="row" style="justify-content:space-between"><span>${esc(NAME[u.id])}</span><span>${g} מתוך ${a.length}</span></div><div class="bar"><i style="width:${pc}%;background:${pc < 60 ? 'var(--coral)' : 'var(--teal)'}"></i></div></div>`; }).join('')}</div><p class="small muted" style="margin-top:12px">פס כתום: כדאי לחזור על הנושא הזה.</p>
+    ${bad.length ? `<h2>שאלות לחזור עליהן</h2>${bad.map(id => { const q = QALL[id]; return `<details><summary>${esc(q.q)}</summary><p>התשובה הנכונה: <b>${esc(q.options[q.answer])}</b></p><p class="muted small">בחרת: ${esc(q.options[r.a[id]])}</p><p>${esc(q.why)}</p>${srcBox(q.src)}</details>`; }).join('')}` : '<p class="text">כל התשובות נכונות.</p>'}`;
+    c.main('המשך', c.next); }}),
+};
+const summaryHtml = (u, full) => `<h1>${esc(u.title)}</h1><ul class="clean">${u.summary.map(s => `<li>${esc(s)}</li>`).join('')}</ul>${u.tricks && u.tricks.length ? more('טריקים לזכירה', u.tricks.map(t => `<p><b>${esc(t.for)}:</b> ${esc(t.trick)}</p>`).join('') + '<p class="small muted">הטריקים הם עזר שלנו, לא חלק מחומר הקורס.</p>') : ''}${u.gaps && u.gaps.length ? more('כדאי לשאול בשיעור', `<ul class="clean">${u.gaps.map(g => `<li>${esc(g)}</li>`).join('')}</ul>`) : ''}${full ? more('התרשימים של היחידה', u.topics.map(t => visual(t.visual)).join('')) : ''}`;
+const topicSteps = t => [
+  ...t.steps.map((s, i) => P.text('לומדים', t.title, `${i ? '' : `<div class="goal withIc"><span class="ic">${ico(t.id)}</span><div><b>${esc(t.title)}</b><br>${esc(t.goal)}</div></div>`}<h1>${esc(s.title)}</h1><p class="text">${esc(s.text)}</p>${s.fig ? `<div class="fig">${FIG[s.fig]}</div>` : ''}${s.example ? `<div class="ex"><b>דוגמה</b>${esc(s.example)}</div>` : ''}${srcBox(s.src)}`)),
+  ...(t.visual ? [P.text('לומדים', t.title, visual(t.visual))] : []),
+  ...(t.terms && t.terms.length ? [P.text('לומדים', t.title, `<h1>מילים חשובות</h1><div class="terms">${t.terms.map(x => `<div><b>${esc(x.term)}</b>: ${esc(x.def)}</div>`).join('')}</div>`)] : []),
+  ...t.check.map(q => P.quiz('לומדים', 'בדיקה קטנה', q.id))];
+const pickCards = (units, n) => { const all = shuffle(CARDS.filter(c => units.includes(c.unit))); return [...all.filter(c => !S.known[c.id]), ...all.filter(c => S.known[c.id])].slice(0, n).map(c => c.id); };
+const pickWrong = n => [...shuffle(wrongs()), ...shuffle(Q.filter(q => !S.wrong[q.id]))].slice(0, n).map(q => q.id);
+const weakUnits = () => { const sc = Object.fromEntries(U.map(u => [u.id, 0])); Object.keys(S.wrong).forEach(id => { if (QALL[id]) sc[QALL[id].unit]++; }); return U.map(u => u.id).sort((a, b) => sc[b] - sc[a]).slice(0, 2); };
+const pickExam = () => { const per = Math.floor(25 / U.length), qs = U.flatMap(u => shuffle(Q.filter(q => q.unit === u.id)).slice(0, per)); return shuffle([...qs, ...shuffle(Q.filter(q => !qs.includes(q))).slice(0, 25 - qs.length)]).map(q => q.id); };
+
+function plan(key) {           // בחירות אקראיות נשמרות, כדי שהמקום יישמר בדיוק
+  const s = PLAN.find(x => x.id === key), r = S.run[key] || (S.run[key] = {i: 0}), keep = (k, f) => r[k] || (r[k] = f());
+  const examSteps = () => { const ids = keep('exam', pickExam); keep('a', () => ({}));
+    return [P.text('מבחן דמה', '', '<h1>מבחן דמה</h1><p class="text">25 שאלות מכל הנושאים, אחת בכל פעם. אין שעון.</p><p class="text">אפשר לחזור לשאלה קודמת ולשנות. ההסברים מופיעים בסוף.</p>', 'להתחיל'), ...ids.map((id, i) => P.exq(r, id, i + 1, ids.length)), P.result(r, ids)]; };
+  if (!s) {
+    if (key === 'exam') return {title: 'מבחן דמה', back: 'home', steps: examSteps()};
+    if (TOP[key]) return {title: TOP[key].title, back: TOP[key].unit.id, steps: topicSteps(TOP[key]), done: () => { S.topics[key] = true; }};
+    const [, kind, arg] = key.match(/^([pcowt])-(.+)$/);
+    if (kind === 'w' || kind === 't') { const a = GLOSS[arg][kind], left = a.filter(c => !S.known[c.id]); return {back: arg, steps: keep('cards', () => shuffle(left.length ? left : a).map(c => c.id)).map(id => P.card('מושגים חשובים', id, kind === 'w' ? 'מילים גבוהות' : 'מושגי הנושא'))}; }
+    if (kind === 'c') return {back: arg, steps: keep('cards', () => pickCards([arg], 99)).map(id => P.card('חזרה', id))};
+    if (kind === 'o') return {back: arg, steps: UN[arg].open.map((_, i) => P.open('תרגול', arg, i))};
+    const ids = keep('quiz', () => arg === 'mix' ? pickWrong(16) : (arg === 'wrong' ? shuffle(wrongs()) : shuffle(Q.filter(q => q.unit === arg))).map(q => q.id));
+    return {back: UN[arg] ? arg : 'home', steps: ids.map(id => P.quiz('תרגול', '', id))};
+  }
+  const st = [];
+  if (s.warm) keep('cards', () => pickCards(s.warm.units, s.review ? 12 : 8)).forEach(id => st.push(P.card('חימום', id)));
+  if (s.exam) st.push(...examSteps());
+  else if (s.review) {
+    keep('quiz', () => pickWrong(12)).forEach(id => st.push(P.quiz('תרגול', 'שאלות לחזור עליהן', id)));
+    keep('weak', weakUnits).forEach(u => st.push(P.text('חזרה', 'נושא לחזק', summaryHtml(UN[u], true)), ...UN[u].open.map((_, i) => P.open('חזרה', u, i))));
+  } else {
+    const L = keep('learn', () => { const x = s.topics.filter(id => !S.topics[id]); return x.length ? x : S.done[s.id] ? s.topics : []; }).map(id => TOP[id]);
+    L.forEach((t, i) => { st.push(...topicSteps(t)); if (!i) st.push(P.text('הפסקה', '', '<h1>הפסקה</h1><p class="text">5 דקות. לקום, לשתות, לזוז.</p>', 'חזרתי')); });
+    if (s.practice) Q.filter(q => s.practice.topics.includes(s.practice.mode === 'units' ? q.unit : q.topic)).forEach(q => st.push(P.quiz('תרגול', '', q.id)));
+    s.topics.map(id => TOP[id]).filter(t => t === t.unit.topics[t.unit.topics.length - 1]).forEach(t => st.push(P.text('סיום', 'מה לזכור מהנושא', summaryHtml(t.unit))));
+  }
+  if (s.last) { U.forEach((u, i) => st.push(P.text('חזרה', `נושא ${i + 1} מתוך ${U.length}`, summaryHtml(u, true)))); st.push(P.text('סיום', '', '<h1>ערב המבחן</h1><p class="text">לא ללמוד חומר חדש. לישון טוב.</p>')); }
+  const v = (s.videos || []).map(v => `<li>${esc(v)}</li>`).join('');
+  st.push(P.text('סיום', '', `<h1>זהו להיום</h1><p class="text">לספר בקול שלושה דברים מהפגישה.</p>${v ? more('במודל, מתאים לפגישה', `<ul class="clean">${v}</ul>`) : ''}`, 'סיימתי את הפגישה'));
+  return {title: s.title, back: 'home', steps: st, done: () => { S.done[s.id] = true; s.topics.forEach(t => S.topics[t] = true); }};
+}
+function play(key) {
+  const pl = plan(key); bar('play', pl.back);
+  if (!pl.steps.length) { delete S.run[key]; return go('home'); }
+  const r = S.run[key], phs = [];
+  pl.steps.forEach((s, i) => { const l = phs[phs.length - 1]; l && l.ph === s.ph ? l.n++ : phs.push({ph: s.ph, at: i, n: 1}); });
+  const draw = () => {
+    r.i = Math.min(Math.max(r.i, 0), pl.steps.length - 1); save();
+    const s = pl.steps[r.i], cur = phs.findIndex(p => r.i >= p.at && r.i < p.at + p.n);
+    app.innerHTML = `<div class="play"><div class="where"><span><b>${esc(s.ph)}</b>${s.sub ? ' · ' + esc(s.sub) : ''}</span></div>
+    <div class="prog" role="img" aria-label="שלב ${cur + 1} מתוך ${phs.length}">${phs.map((p, i) => `<i style="flex-grow:${Math.sqrt(p.n)}"><u style="width:${i < cur ? 100 : i > cur ? 0 : 100 * (r.i - p.at + 1) / p.n}%"></u></i>`).join('')}</div>
+    <div id="scr"></div><div class="dock" id="dock"></div></div>`;
+    const el = document.getElementById('scr'), dock = document.getElementById('dock');
+    const put = html => { dock.innerHTML = (r.i && !s.lock ? '<button class="btn ghost" id="bk">הקודם</button>' : '') + html; const b = document.getElementById('bk'); if (b) b.onclick = () => { r.i--; draw(); scrollTo(0, 0); }; };
+    const c = {
+      next: () => { if (r.i === pl.steps.length - 1) { if (pl.done) pl.done(); delete S.run[key]; save(); go(pl.back); return; } r.i++; draw(); scrollTo(0, 0); },
+      main: (l, f) => { put(`<button class="btn big" id="mn" ${f ? '' : 'disabled'}>${l}</button>`); if (f) document.getElementById('mn').onclick = f; },
+      two: (a, fa, b, fb) => { put(`<button class="btn soft" id="m2">${b}</button><button class="btn big" id="mn">${a}</button>`); document.getElementById('mn').onclick = fa; document.getElementById('m2').onclick = fb; }};
+    s.render(el, c);
+  };
+  draw();
+}
+
+// ---------- תוכנית, הגדרות ומידע
+function all() {
+  bar();
+  app.innerHTML = `<h1>תוכנית, הגדרות ומידע</h1>
+  <details><summary>כל הפגישות לפי שבועות</summary>${[...new Set(PLAN.map(s => s.week))].map(w => `<p class="small muted" style="margin:14px 0 4px">שבוע ${w}</p><div class="list">${PLAN.filter(s => s.week === w).map(s => `<a href="#${s.id}">${s.n}. ${esc(s.title)}${S.done[s.id] ? ' <span class="pill">הסתיים</span>' : ''}</a>`).join('')}</div>`).join('')}</details>
+  <details><summary>גודל הטקסט</summary><div class="row"><button class="btn ghost" id="fsm">קטן יותר</button><button class="btn ghost" id="fsp">גדול יותר</button></div></details>
+  <details><summary>כרטיסיות שסימנת "ידעתי"</summary><p>${Object.values(CALL).filter(c => S.known[c.id]).length} מתוך ${Object.keys(CALL).length}. איפוס יחזיר את כולן לחזרה.</p><button class="btn ghost" id="reset">לאפס את הסימון</button></details>
+  <details><summary>למי שמלווה את הלמידה</summary>${DATA.guide}</details>`;
+  document.getElementById('fsm').onclick = () => { S.fs = Math.max(15, S.fs - 1); setFs(); save(); };
+  document.getElementById('fsp').onclick = () => { S.fs = Math.min(24, S.fs + 1); setFs(); save(); };
+  document.getElementById('reset').onclick = () => { S.known = {}; save(); all(); };
+}
+const glossHtml = u => `<h1>מילים ומושגים</h1><p class="muted">${esc(NAME[u.id])}</p><label class="small muted" for="gf">לחפש מילה</label><input class="sel" id="gf" type="search" autocomplete="off" style="width:100%"><p class="muted" id="gn" role="status" hidden>לא נמצאה מילה כזאת בנושא הזה.</p>${[['w', 'מילים גבוהות', 'ההסברים והדוגמאות כאן נכתבו במיוחד לאתר, במילים פשוטות.'], ['t', 'מושגי הנושא', 'ההגדרות מתוך חומר הקורס.']].map(([k, t, n]) => `<section class="gs"><h2>${t}</h2><p class="small muted">${n}</p><div class="terms">${GLOSS[u.id][k].map(c => `<div><b>${esc(c.front)}</b>: ${esc(c.back)}${c.ex ? `<br><span class="small muted">דוגמה: ${esc(c.ex)}</span>` : ''}</div>`).join('')}</div></section>`).join('')}`;
+const glossFind = () => { document.getElementById('gf').oninput = e => { const q = e.target.value.trim().toLowerCase(); let any = false;
+  document.querySelectorAll('.gs').forEach(s => { let n = 0; s.querySelectorAll('.terms>div').forEach(d => { d.hidden = !d.textContent.toLowerCase().includes(q); if (!d.hidden) n++; }); s.hidden = !n; if (n) any = true; });
+  document.getElementById('gn').hidden = any; }; };
+function summary() { bar(); app.innerHTML = `<h1>דפי סיכום</h1>${U.map(u => `<details><summary>${esc(NAME[u.id])}</summary>${summaryHtml(u, true)}</details>`).join('')}`; }
+// ---------- router
+function route() {
+  const h = location.hash.slice(1) || 'home', m = h.match(/^(?:sum|g)-(u\d)$/);
+  if (h === 'exam' || PLAN.some(x => x.id === h) || TOP[h] || /^(p-(mix|wrong)|[pcowt]-u\d)$/.test(h)) play(h);
+  else if (UN[h]) unitPage(UN[h]);
+  else if (m && UN[m[1]]) { bar('', m[1]); app.innerHTML = h[0] === 'g' ? glossHtml(UN[m[1]]) : summaryHtml(UN[m[1]], true); if (h[0] === 'g') glossFind(); }
+  else ({all, summary}[h] || home)();
+  scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+addEventListener('claude:export', e => e.detail.setRows('#app', Q.map(q => ({'יחידה': UN[q.unit].title, 'שאלה': q.q, 'תשובה': q.options[q.answer], 'הסבר': q.why}))));
+route();
+}
+</script>
+</body>
+</html>
